@@ -1,0 +1,79 @@
+@startuml 01_cas_utilisation_global
+title Cas d'utilisation - Vue globale - Plateforme SkillUp
+left to right direction
+skinparam packageStyle rectangle
+
+actor Visiteur
+actor "Utilisateur\nauthentifié" as User
+actor Apprenant
+actor Formateur
+actor Administrateur
+User <|-- Apprenant
+User <|-- Formateur
+User <|-- Administrateur
+
+rectangle "Plateforme SkillUp" {
+  usecase "Consulter le catalogue\net les parcours" as V1
+  usecase "Créer un compte" as V2
+  usecase "Vérifier un certificat" as V3
+  usecase "Contacter l'administration" as V4
+
+  usecase "S'authentifier" as C1
+  usecase "Gérer son profil" as C2
+  usecase "Consulter ses notifications" as C3
+  usecase "Échanger des messages" as C4
+
+  usecase "S'inscrire à une formation" as A1
+  usecase "Suivre une formation" as A2
+  usecase "Passer un quiz\nou l'examen final" as A3
+  usecase "Déposer un devoir" as A4
+  usecase "Obtenir son certificat" as A5
+  usecase "Abandonner une formation" as A6
+
+  usecase "Gérer ses formations" as F1
+  usecase "Gérer le contenu\n(modules, leçons)" as F2
+  usecase "Gérer les évaluations\n(quiz, devoirs, examen)" as F3
+  usecase "Corriger les devoirs" as F4
+  usecase "Suivre les apprenants" as F5
+
+  usecase "Gérer les utilisateurs" as D1
+  usecase "Valider les formations" as D2
+  usecase "Gérer les catégories" as D3
+  usecase "Consulter les statistiques" as D4
+}
+
+Visiteur --> V1
+Visiteur --> V2
+Visiteur --> V3
+Visiteur --> V4
+User --> C1
+User --> C2
+User --> C3
+User --> C4
+C2 ..> C1 : <<include>>
+C3 ..> C1 : <<include>>
+C4 ..> C1 : <<include>>
+
+Apprenant --> A1
+Apprenant --> A2
+Apprenant --> A3
+Apprenant --> A4
+Apprenant --> A5
+Apprenant --> A6
+A1 ..> C1 : <<include>>
+A3 ..> A2 : <<include>>
+A5 ..> A3 : <<include>>
+
+Formateur --> F1
+Formateur --> F2
+Formateur --> F3
+Formateur --> F4
+Formateur --> F5
+F2 ..> F1 : <<include>>
+F3 ..> F2 : <<include>>
+
+Administrateur --> D1
+Administrateur --> D2
+Administrateur --> D3
+Administrateur --> D4
+@enduml
