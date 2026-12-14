@@ -1,0 +1,13 @@
+{# Carte de formulaire générique. Variables : titre, form, bouton, annuler (url), multipart (facultatif) #}
+<div class="card" style="max-width:640px;width:100%">
+  {% if titre %}<h1 class="h2">{{ titre }}</h1>{% endif %}
+  <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" {% if multipart %}enctype="multipart/form-data"{% endif %} novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="card msg error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+    {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+    <div class="row">
+      {% if annuler %}<a class="btn sec" href="{{ annuler }}">Annuler</a>{% endif %}
+      <button class="btn acc" type="submit">{{ bouton|default:"Enregistrer" }}</button>
+    </div>
+  </form>
+</div>

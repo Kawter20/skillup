@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}Lien invalide · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre"><div class="card">
+  <span class="chip er">Lien invalide</span>
+  <h1 class="h2">Ce lien de confirmation n'est plus valide</h1>
+  <p class="mut">Il a expiré ou il est incorrect. Créez un nouveau compte ou contactez l'administration.</p>
+  <a class="btn" href="{% url 'accueil' %}">Retour à l'accueil</a>
+</div></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Parcours métiers · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h1" style="font-size:40px">Parcours métiers</h1>
+  <p class="mut">Un parcours regroupe plusieurs formations pour préparer un métier.</p>
+  <div class="grid3">
+    {% for p in parcours %}
+    <div class="card"><h2 class="h3">{{ p.titre }}</h2><p class="mut">{{ p.description|default:"" }}</p>
+      <ol style="margin:0;padding-left:20px;line-height:1.8">{% for e in p.etapes %}<li>{{ e.formation.titre }}</li>{% endfor %}</ol>
+      <a class="btn sec" href="{% url 'catalogue:parcours_detail' p.pk %}">Voir le parcours</a></div>
+    {% empty %}<div class="card"><p class="mut">Aucun parcours pour le moment.</p></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Catégories · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Catégories</h1>
+  <div class="two">
+    <div class="big"><div class="card"><table class="tbl"><tr><th>Nom</th><th>Formations</th><th>Actions</th></tr>
+      {% for c in categories %}<tr><td>{{ c.nom }}</td><td>{{ c.nb }}</td><td><div class="row"><a class="btn sec sm" href="{% url 'gestion:categorie_modifier' c.pk %}">Modifier</a><a class="btn dng sm" href="{% url 'gestion:categorie_supprimer' c.pk %}">Supprimer</a></div></td></tr>
+      {% empty %}<tr><td colspan="3">Aucune catégorie.</td></tr>{% endfor %}</table></div></div>
+    <div class="sm"><div class="card"><h3 class="h3">Nouvelle catégorie</h3>
+      <form method="post" class="form" style="display:flex;flex-direction:column;gap:12px" novalidate>{% csrf_token %}
+        {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}<button class="btn acc" type="submit">Ajouter</button></form></div></div>
+  </div>
+</div>
+{% endblock %}

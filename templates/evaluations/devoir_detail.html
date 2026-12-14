@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titre %}{{ devoir.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">{{ devoir.titre }}</h1><a class="btn sec" href="{% url 'evaluations:devoirs' %}">Retour</a></div>
+  <div class="two">
+    <div class="big">
+      <div class="card">
+        <div class="row">
+          {% if not remise %}<span class="chip wa">À rendre</span>{% elif remise.note is None %}<span class="chip">Rendu</span>{% else %}<span class="chip ok">Noté</span>{% endif %}
+          <span class="chip">{{ devoir.module.formation.titre }}</span>
+        </div>
+        <h2 class="h3">Consigne</h2>
+        <p>{{ devoir.consigne|default:"Aucune consigne."|linebreaksbr }}</p>
+        {% if devoir.fichier_sujet %}<a class="btn acc" href="{% url 'evaluations:telecharger_sujet' devoir.pk %}" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a>{% endif %}
+      </div>
+      {% if remise %}
+      <div class="card">
+        <h2 class="h3">Ma remise</h2>
+        <p class="mut">Rendu le {{ remise.date_remise|date:"d/m/Y H:i" }} · <a href="{% url 'evaluations:telecharger_remise' remise.pk %}">Télécharger mon fichier</a></p>
+        {% if remise.note is not None %}
+          <b style="font-size:32px">{{ remise.note|floatformat:"-2" }} / {{ devoir.bareme|floatformat:"-2" }}</b>
+          <div class="card" style="box-shadow:none"><b>Commentaire du formateur</b><p class="mut">{{ remise.commentaire|default:"Aucun commentaire." }}</p></div>
+        {% else %}<p class="mut">En attente de correction.</p>{% endif %}
+      </div>
+      {% endif %}
+      {% if modifiable %}
+      <div class="card">
+        <h2 class="h3">{% if remise %}Remplacer mon fichier{% else %}Déposer mon devoir{% endif %}</h2>
+        <form method="post" enctype="multipart/form-data" class="form" style="display:flex;flex-direction:column;gap:16px">
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="card msg error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+          {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+          <div><button class="btn acc" type="submit">Déposer</button></div>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+    <div class="sm">
+      <div class="card">
+        <h3 class="h3">Informations</h3>
+        <p class="mut">Date limite : {{ devoir.date_limite|date:"d/m/Y H:i"|default:"aucune" }}</p>
+        <p class="mut">Barème : /{{ devoir.bareme|floatformat:"-2" }}</p>
+        <p class="mut">Format : {{ devoir.format_accepte }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

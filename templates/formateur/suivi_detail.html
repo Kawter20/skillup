@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}{{ inscription.apprenant.nom_complet }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">{{ inscription.apprenant.nom_complet }} · {{ inscription.formation.titre }}</h1>
+    <div class="row"><a class="btn sec" href="{% url 'formateur:suivi' %}">Retour</a><a class="btn acc" href="{% url 'messagerie:nouveau' %}?destinataire={{ inscription.apprenant.pk }}">Envoyer un message</a></div></div>
+  <div class="grid3">
+    <div class="card"><p class="mut">Progression</p><b style="font-size:32px">{{ inscription.progression|floatformat:0 }} %</b></div>
+    <div class="card"><p class="mut">Moyenne</p><b style="font-size:32px">{% if moyenne is not None %}{{ moyenne|floatformat:"-2" }} / 20{% else %}-{% endif %}</b></div>
+    <div class="card"><p class="mut">Devoirs rendus</p><b style="font-size:32px">{{ nb_devoirs }}</b></div>
+  </div>
+  <div class="card"><h2 class="h3">Notes</h2>
+    <table class="tbl"><tr><th>Évaluation</th><th>Type</th><th>Note</th><th>Date</th></tr>
+      {% for r in resultats %}<tr><td>{{ r.quiz.titre }}</td><td>{% if r.quiz.type_quiz == 'EXAMEN_FINAL' %}Examen{% else %}Quiz{% endif %}</td><td>{{ r.note|floatformat:"-2" }}/20 {% if r.reussi %}<span class="chip ok">Réussi</span>{% else %}<span class="chip er">Échoué</span>{% endif %}</td><td>{{ r.date|date:"d/m/Y" }}</td></tr>{% endfor %}
+      {% for r in remises %}<tr><td>{{ r.devoir.titre }}</td><td>Devoir</td><td>{% if r.note is None %}<span class="chip wa">À corriger</span>{% else %}{{ r.note|floatformat:"-2" }}/20{% endif %}</td><td>{{ r.date_remise|date:"d/m/Y" }}</td></tr>{% endfor %}
+      {% if not resultats and not remises %}<tr><td colspan="4">Aucune note pour le moment.</td></tr>{% endif %}
+    </table></div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Conversation avec {{ autre.nom_complet }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">{{ autre.nom_complet }} <span class="chip gr">{{ autre.get_role_display }}</span></h1><a class="btn sec" href="{% url 'messagerie:boite' %}">Retour</a></div>
+  <div class="card">
+    <div style="display:flex;flex-direction:column;gap:12px;min-height:240px">
+      {% for m in fil %}
+      <div style="align-self:{% if m.expediteur_id == user.id %}flex-end{% else %}flex-start{% endif %};max-width:75%;border:2px solid #111827;border-radius:14px;padding:10px 14px;background:{% if m.expediteur_id == user.id %}#FDE047{% else %}#fff{% endif %}">
+        {% if m.sujet %}<b>{{ m.sujet }}</b><br>{% endif %}{{ m.contenu|linebreaksbr }}<br><span class="mut" style="font-size:12px">{{ m.date|date:"d/m/Y H:i" }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% if autorise %}
+    <form method="post" class="form" style="display:flex;flex-direction:column;gap:12px">{% csrf_token %}
+      {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+      <div><button class="btn acc" type="submit">Envoyer</button></div>
+    </form>
+    {% else %}<p class="mut">Vous ne pouvez plus écrire à cet utilisateur.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% load navigation %}
+{% with vn=request.resolver_match.view_name %}
+<div class="nav">
+  <a class="logo" href="{% url 'accueil' %}" style="text-decoration:none"><i>S</i>SkillUp</a>
+  <nav class="links" aria-label="Navigation principale">
+    {% if user.is_authenticated %}
+      {% if user.est_apprenant %}
+        <a href="{% url 'tableau_bord:apprenant' %}" {% if vn|actif:"tableau_bord:" %}class="on"{% endif %}>Tableau de bord</a>
+        <a href="{% url 'cours:mes_formations' %}" {% if vn|actif:"cours:" %}class="on"{% endif %}>Mes formations</a>
+        <a href="{% url 'evaluations:devoirs' %}" {% if vn|actif:"evaluations:devoir" %}class="on"{% endif %}>Devoirs</a>
+        <a href="{% url 'evaluations:resultats' %}" {% if vn|actif:"evaluations:resultat,evaluations:passer" %}class="on"{% endif %}>Résultats</a>
+        <a href="{% url 'certificats:mes_certificats' %}" {% if vn|actif:"certificats:mes" %}class="on"{% endif %}>Certificats</a>
+        <a href="{% url 'accueil' %}" {% if vn == 'accueil' or vn|actif:"catalogue:" %}class="on"{% endif %}>Catalogue</a>
+      {% elif user.est_formateur %}
+        <a href="{% url 'tableau_bord:formateur' %}" {% if vn|actif:"tableau_bord:,formateur:formation,formateur:contenu,formateur:module,formateur:lecon" %}class="on"{% endif %}>Mes formations</a>
+        <a href="{% url 'formateur:evaluations' %}" {% if vn|actif:"formateur:evaluations,formateur:quiz,formateur:question,formateur:devoir" %}class="on"{% endif %}>Évaluations</a>
+        <a href="{% url 'formateur:corrections' %}" {% if vn|actif:"formateur:correction" %}class="on"{% endif %}>Corrections</a>
+        <a href="{% url 'formateur:suivi' %}" {% if vn|actif:"formateur:suivi" %}class="on"{% endif %}>Suivi</a>
+      {% else %}
+        <a href="{% url 'tableau_bord:administrateur' %}" {% if vn|actif:"tableau_bord:" %}class="on"{% endif %}>Tableau de bord</a>
+        <a href="{% url 'gestion:utilisateurs' %}" {% if vn|actif:"gestion:utilisateur" %}class="on"{% endif %}>Utilisateurs</a>
+        <a href="{% url 'gestion:formations' %}" {% if vn|actif:"gestion:formation" %}class="on"{% endif %}>Validation</a>
+        <a href="{% url 'gestion:categories' %}" {% if vn|actif:"gestion:categorie" %}class="on"{% endif %}>Catégories</a>
+        <a href="{% url 'gestion:statistiques' %}" {% if vn|actif:"gestion:statistiques" %}class="on"{% endif %}>Statistiques</a>
+        <a href="{% url 'admin:index' %}">Administration</a>
+      {% endif %}
+      <a href="{% url 'messagerie:boite' %}" {% if vn|actif:"messagerie:boite,messagerie:conversation,messagerie:nouveau" %}class="on"{% endif %}>Messages{% if nb_messages %} <span class="chip wa">{{ nb_messages }}</span>{% endif %}</a>
+    {% else %}
+      <a href="{% url 'accueil' %}" {% if vn == 'accueil' or vn|actif:"catalogue:detail" %}class="on"{% endif %}>Catalogue</a>
+      <a href="{% url 'catalogue:parcours' %}" {% if vn|actif:"catalogue:parcours" %}class="on"{% endif %}>Parcours</a>
+      <a href="{% url 'pages:a_propos' %}" {% if vn|actif:"pages:a_propos" %}class="on"{% endif %}>À propos</a>
+      <a href="{% url 'pages:contact' %}" {% if vn|actif:"pages:contact" %}class="on"{% endif %}>Contact</a>
+    {% endif %}
+  </nav>
+  <div class="row">
+    {% if user.is_authenticated %}
+      <a class="ic" href="{% url 'messagerie:notifications' %}" aria-label="Notifications, {{ nb_notifications|default:0 }} non lues">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        {% if nb_notifications %}<span class="nb" aria-hidden="true">{{ nb_notifications }}</span>{% endif %}
+      </a>
+      <details class="menu">
+        <summary class="av" aria-label="Menu du compte">{{ user.initiales }}</summary>
+        <div class="pop">
+          <a href="{% url 'comptes:profil' %}">Mon profil</a>
+          <a href="{% url 'messagerie:notifications' %}">Notifications</a>
+          <form method="post" action="{% url 'comptes:deconnexion' %}">{% csrf_token %}<button class="linkbtn" type="submit">Se déconnecter</button></form>
+        </div>
+      </details>
+    {% else %}
+      <a class="btn sec sm" href="{% url 'comptes:connexion' %}">Connexion</a>
+      <a class="btn sm" href="{% url 'comptes:inscription' %}">Créer un compte</a>
+    {% endif %}
+  </div>
+</div>
+{% endwith %}

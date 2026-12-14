@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titre %}Mes certificats · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Mes certificats</h1>
+  <div class="grid3">
+    {% for c in certificats %}
+    <div class="card">
+      <div style="border:3px double #111827;border-radius:12px;padding:24px;text-align:center">
+        <p class="mut">SkillUp · Certificat de réussite</p>
+        <h2 class="h3">{{ user.nom_complet }}</h2>
+        <p class="mut">a terminé la formation <b>{{ c.inscription.formation.titre }}</b></p>
+        <p class="mut">Code : {{ c.code_verification }}</p>
+      </div>
+      <p class="mut">Délivré le {{ c.date_emission|date:"d/m/Y" }}</p>
+      <div class="row"><a class="btn acc" href="{% url 'certificats:telecharger' c.pk %}">Télécharger le PDF</a><a class="btn sec" href="{% url 'certificats:verifier' %}?code={{ c.code_verification }}">Vérifier</a></div>
+    </div>
+    {% empty %}
+    <div class="card"><h3 class="h3">Aucun certificat pour le moment</h3><p class="mut">Il est délivré automatiquement quand vous avez terminé les leçons, réussi les quiz et l'examen final, et rendu les devoirs.</p></div>
+    {% endfor %}
+  </div>
+  {% if en_cours %}
+  <div class="card"><h2 class="h3">Formations en cours</h2>
+    {% for i in en_cours %}<div class="row" style="justify-content:space-between"><span>{{ i.formation.titre }}</span><a class="btn sec sm" href="{% url 'cours:suivi' i.pk %}">Voir le suivi</a></div>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+/* SkillUp - charte graphique (reprise du design) : encre #111827, jaune #FDE047, violet #A78BFA, menthe #86EFAC, rose #F9A8D4 */
+:root{--encre:#111827;--jaune:#FDE047;--violet:#A78BFA;--menthe:#86EFAC;--rose:#F9A8D4;--fond:#FAFAFA;--gris:#374151;--danger:#DC2626}
+*{box-sizing:border-box}body{margin:0;font-family:'Space Grotesk',system-ui,sans-serif;color:#111827;background:#FAFAFA}a{color:#111827;font-weight:700}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:#fff;border-bottom:2px solid #111827;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:#111827}.logo i{width:36px;height:36px;border-radius:10px;background:#FDE047;border:2px solid #111827;color:#111827;display:flex;align-items:center;justify-content:center;font-style:normal}
+.links{display:flex;gap:16px;color:#111827;font-weight:600;flex-wrap:wrap}.links a{color:#111827;text-decoration:none;padding:4px 10px;border:2px solid transparent;border-radius:8px}.links a.on{background:#FDE047;border-color:#111827}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.av{width:40px;height:40px;border-radius:50%;background:#F9A8D4;border:2px solid #111827;color:#111827;display:flex;align-items:center;justify-content:center;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:10px;font:700 15px 'Space Grotesk',sans-serif;border:2px solid #111827;cursor:pointer;background:#111827;color:#fff;text-decoration:none;box-shadow:3px 3px 0 #A78BFA}
+.btn.sec{background:#fff;color:#111827;box-shadow:3px 3px 0 #111827}.btn.acc{background:#FDE047;color:#111827;box-shadow:3px 3px 0 #111827}.btn.dng{background:#DC2626;color:#fff;box-shadow:3px 3px 0 #111827}.btn.off{background:#E5E7EB;color:#374151;box-shadow:none}.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.card{background:#fff;border:2px solid #111827;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 #111827}
+.h1{font-size:50px;line-height:1.05;font-weight:700;margin:0;letter-spacing:-0.03em}.h2{font-size:28px;font-weight:700;margin:0}.h3{font-size:18px;font-weight:700;margin:0}.mut{color:#374151;margin:0}
+.wrap{padding:40px 48px;display:flex;flex-direction:column;gap:32px}.two{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}.two>.big{flex:2 1 480px;display:flex;flex-direction:column;gap:24px}.two>.sm{flex:1 1 280px;display:flex;flex-direction:column;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#E9D5FF;color:#3B0764;border:1.5px solid #111827;align-self:flex-start}
+.ok{background:#86EFAC;color:#052E16}.wa{background:#FDE047;color:#422006}.gr{background:#E5E7EB;color:#111827}.er{background:#FCA5A5;color:#450A0A}
+.inp{width:100%;min-height:46px;border:2px solid #111827;border-radius:10px;padding:0 14px;font:400 15px 'Space Grotesk',sans-serif;background:#fff;color:#111827}
+.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.bar{height:14px;border-radius:99px;background:#fff;border:2px solid #111827;overflow:hidden}.bar b{display:block;height:100%;background:#A78BFA;border-right:2px solid #111827}
+.ph{height:130px;border-radius:12px;background:#E9D5FF;border:2px solid #111827}.sw{height:64px;border-radius:12px;border:2px solid #111827}
+.tbl{width:100%;border-collapse:collapse}.tbl th{text-align:left;font-size:13px;color:#111827;padding:10px 12px;border-bottom:2px solid #111827}.tbl td{padding:14px 12px;border-bottom:1px solid #D1D5DB}
+.step{width:40px;height:40px;border-radius:50%;background:#FDE047;border:2px solid #111827;color:#111827;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pill{padding:10px 16px;border:2px solid #111827;border-radius:999px;font-weight:700;background:#fff}
+.nb{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#FDE047;border:2px solid #111827;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#111827}.menu{position:relative}.menu summary{list-style:none;cursor:pointer}.menu summary::-webkit-details-marker{display:none}.pop{position:absolute;right:0;top:48px;min-width:210px;background:#fff;border:2px solid #111827;border-radius:12px;box-shadow:4px 4px 0 #111827;padding:8px;z-index:5;display:flex;flex-direction:column}.pop a{padding:10px 12px;border-radius:8px;color:#111827;text-decoration:none;font-weight:600}.pop a:hover{background:#FDE047}.ic{position:relative;width:44px;height:44px;border-radius:10px;border:2px solid #111827;background:#fff;color:#111827;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:2px 2px 0 #111827}
+/* --- ajouts pour l'application Django --- */
+.linkbtn{background:none;border:0;padding:10px 12px;font:600 15px 'Space Grotesk',sans-serif;color:#B91C1C;cursor:pointer;text-align:left;border-radius:8px;width:100%}
+.linkbtn:hover{background:var(--jaune)}
+.msg{box-shadow:none;border-radius:12px;font-weight:600}.msg.success{background:var(--menthe)}.msg.info{background:#E9D5FF}.msg.error{background:#FCA5A5}.msg.warning{background:var(--jaune)}
+.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea{width:100%;min-height:46px;border:2px solid var(--encre);border-radius:10px;padding:0 14px;font:400 15px 'Space Grotesk',sans-serif;background:#fff;color:var(--encre)}
+.form textarea{padding:12px;min-height:110px}
+.err{margin:6px 0 0;color:#B91C1C;font-size:14px;font-weight:600}
+.helptext{color:var(--gris);font-size:13px}
+.centre{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:32px}
+.centre .card{width:100%;max-width:480px;padding:32px}
+.hero{background:linear-gradient(135deg,#4C1D95,#BE185D);color:#fff;padding:64px 48px;display:flex;flex-direction:column;gap:20px}
+.hero p{margin:0;color:#F3E8FF;font-size:18px}
+table.tbl .btn{white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:20}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+
+/* image de couverture des formations */
+.couv{display:block;width:100%;object-fit:cover;border-radius:12px;border:2px solid var(--encre);background:#E9D5FF}

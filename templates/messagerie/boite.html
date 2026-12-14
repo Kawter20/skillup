@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Messagerie · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Messagerie</h1><a class="btn acc" href="{% url 'messagerie:nouveau' %}">+ Nouveau message</a></div>
+  <div class="card">
+    {% for c in conversations %}
+    <a href="{% url 'messagerie:conversation' c.autre.pk %}" class="row" style="justify-content:space-between;padding:14px 0;border-bottom:1px solid #D1D5DB;text-decoration:none;color:inherit;flex-wrap:nowrap">
+      <span class="row" style="flex-wrap:nowrap"><span class="av">{{ c.autre.initiales }}</span>
+        <span><b>{{ c.autre.nom_complet }}</b> <span class="chip gr">{{ c.autre.get_role_display }}</span><br><span class="mut">{{ c.dernier.contenu|truncatechars:80 }}</span></span></span>
+      <span class="mut" style="white-space:nowrap">{{ c.dernier.date|date:"d/m H:i" }}{% if c.non_lus %} <span class="chip wa">{{ c.non_lus }}</span>{% endif %}</span>
+    </a>
+    {% empty %}<p class="mut">Aucune conversation. Cliquez sur « Nouveau message » pour écrire à quelqu'un.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

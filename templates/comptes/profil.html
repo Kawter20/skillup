@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Mon profil · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Mon profil</h1>
+  <div class="card" style="max-width:560px">
+    <p class="mut">Email : {{ user.email }} · Rôle : {{ user.get_role_display }}</p>
+    <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px">
+      {% csrf_token %}
+      {% for champ in form %}{% if champ.name != "specialite" or user.est_formateur %}{% include "partials/champ.html" %}{% endif %}{% endfor %}
+      <button class="btn acc" type="submit">Enregistrer</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

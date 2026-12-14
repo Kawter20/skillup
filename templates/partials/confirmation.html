@@ -1,0 +1,10 @@
+{# Fenêtre de confirmation. Variables : question, explication, annuler (url), bouton #}
+<div class="centre"><div class="card">
+  <span class="chip er">Confirmation</span>
+  <h1 class="h2">{{ question }}</h1>
+  {% if explication %}<p class="mut">{{ explication }}</p>{% endif %}
+  <form method="post" class="row">{% csrf_token %}
+    <a class="btn sec" href="{{ annuler }}">Annuler</a>
+    <button class="btn dng" type="submit">{{ bouton|default:"Supprimer" }}</button>
+  </form>
+</div></div>

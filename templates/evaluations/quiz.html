@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titre %}{{ quiz.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <h1 class="h2">{{ quiz.titre }}</h1>
+    {% if quiz.duree %}<span class="chip wa" id="minuteur" data-secondes="{{ quiz.duree }}">Temps : {{ quiz.duree }} min</span>{% endif %}
+  </div>
+  <p class="mut">{{ questions|length }} question{{ questions|length|pluralize }} · note minimale : {{ quiz.note_minimale|floatformat:"-2" }} / 20{% if examen %} · <b>une seule tentative</b>{% endif %}</p>
+  <form method="post" id="formulaire-quiz" class="form" style="display:flex;flex-direction:column;gap:20px">
+    {% csrf_token %}
+    {% for q in questions %}
+    <fieldset class="card" style="margin:0">
+      <legend class="h3" style="padding:0 8px">Question {{ forloop.counter }} sur {{ questions|length }}</legend>
+      <p><b>{{ q.enonce }}</b></p>
+      {% for r in q.reponses.all %}
+      <label class="row" style="gap:10px"><input type="radio" name="q{{ q.id }}" value="{{ r.id }}" style="width:auto;min-height:0"> {{ r.texte }}</label>
+      {% endfor %}
+    </fieldset>
+    {% empty %}
+    <div class="card"><p class="mut">Ce quiz ne contient pas encore de question.</p></div>
+    {% endfor %}
+    <div class="row">
+      <a class="btn sec" href="{% url 'cours:suivi' inscription.pk %}">Annuler</a>
+      {% if questions %}<button class="btn acc" type="submit">{% if examen %}Terminer l'examen{% else %}Valider mes réponses{% endif %}</button>{% endif %}
+    </div>
+  </form>
+</div>
+{% if quiz.duree %}
+<script>
+  (function () {
+    var m = document.getElementById("minuteur"), reste = parseInt(m.dataset.secondes, 10) * 60;
+    function affiche() {
+      var min = Math.floor(reste / 60), sec = reste % 60;
+      m.textContent = "Temps restant : " + min + ":" + (sec < 10 ? "0" : "") + sec;
+    }
+    affiche();
+    var t = setInterval(function () {
+      reste -= 1; affiche();
+      if (reste <= 0) { clearInterval(t); document.getElementById("formulaire-quiz").submit(); }
+    }, 1000);
+  })();
+</script>
+{% endif %}
+{% endblock %}

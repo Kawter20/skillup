@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Mes formations · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Mes formations</h1><a class="btn acc" href="{% url 'formateur:formation_creer' %}">+ Nouvelle formation</a></div>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Titre</th><th>Catégorie</th><th>Inscrits</th><th>Statut</th><th>Actions</th></tr>
+      {% for f in formations %}
+      <tr><td>{{ f.titre }}{% if f.motif_refus and f.statut == 'BROUILLON' %}<br><span class="chip er">Refusée : {{ f.motif_refus|truncatechars:60 }}</span>{% endif %}</td><td>{{ f.categorie }}</td><td>{{ f.nb_inscrits }}</td>
+        <td><span class="chip {% if f.statut == 'PUBLIEE' %}ok{% elif f.statut == 'EN_ATTENTE' %}wa{% else %}gr{% endif %}">{{ f.get_statut_display }}</span></td>
+        <td><div class="row"><a class="btn sec sm" href="{% url 'formateur:contenu' f.pk %}">Contenu</a>
+          {% if f.statut == 'BROUILLON' %}<form method="post" action="{% url 'formateur:formation_soumettre' f.pk %}">{% csrf_token %}<button class="btn acc sm" type="submit">Soumettre</button></form>{% endif %}</div></td></tr>
+      {% empty %}<tr><td colspan="5">Vous n'avez pas encore de formation. Cliquez sur « + Nouvelle formation ».</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

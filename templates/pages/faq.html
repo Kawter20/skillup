@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}FAQ · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h1" style="font-size:40px">Questions fréquentes</h1>
+  <div style="max-width:800px;display:flex;flex-direction:column;gap:16px">
+    <details class="card"><summary class="h3" style="cursor:pointer">Comment m'inscrire à une formation ?</summary><p class="mut" style="margin-top:12px">Créez un compte apprenant, confirmez votre email, puis ouvrez une formation du catalogue et cliquez sur « S'inscrire ».</p></details>
+    <details class="card"><summary class="h3" style="cursor:pointer">Comment obtenir mon certificat ?</summary><p class="mut" style="margin-top:12px">Le certificat est délivré automatiquement quand vous avez terminé toutes les leçons, réussi les quiz et l'examen final, et rendu les devoirs.</p></details>
+    <details class="card"><summary class="h3" style="cursor:pointer">Comment contacter mon formateur ?</summary><p class="mut" style="margin-top:12px">Utilisez la messagerie : « Nouveau message », puis choisissez votre formateur.</p></details>
+    <details class="card"><summary class="h3" style="cursor:pointer">J'ai oublié mon mot de passe, que faire ?</summary><p class="mut" style="margin-top:12px">Sur la page de connexion, cliquez sur « Mot de passe oublié ? » et suivez le lien reçu par email.</p></details>
+    <details class="card"><summary class="h3" style="cursor:pointer">Comment vérifier un certificat ?</summary><p class="mut" style="margin-top:12px">Saisissez son code sur la page <a href="{% url 'certificats:verifier' %}">Vérifier un certificat</a>.</p></details>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Suivi des apprenants · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Suivi des apprenants</h1>
+  <div class="grid3">
+    <div class="card"><p class="mut">Inscrits</p><b style="font-size:32px">{{ stats.total }}</b></div>
+    <div class="card"><p class="mut">Progression moyenne</p><b style="font-size:32px">{{ stats.progression_moyenne|floatformat:0 }} %</b></div>
+    <div class="card"><p class="mut">Terminés</p><b style="font-size:32px">{{ stats.termines }}</b></div>
+  </div>
+  <form method="get" class="row form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un apprenant" aria-label="Rechercher un apprenant" style="max-width:280px">
+    <select name="formation" aria-label="Formation" style="max-width:280px"><option value="">Toutes les formations</option>
+      {% for f in formations %}<option value="{{ f.pk }}" {% if formation_choisie == f.pk|stringformat:"s" %}selected{% endif %}>{{ f.titre }}</option>{% endfor %}</select>
+    <button class="btn sec sm" type="submit">Filtrer</button>
+  </form>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Apprenant</th><th>Formation</th><th>Progression</th><th>Moyenne quiz</th><th>Statut</th><th>Détail</th></tr>
+      {% for l in lignes %}
+      <tr><td>{{ l.inscription.apprenant.nom_complet }}</td><td>{{ l.inscription.formation.titre }}</td>
+        <td><div class="bar" style="min-width:120px"><b style="width:{{ l.inscription.progression|stringformat:'d' }}%"></b></div> {{ l.inscription.progression|floatformat:0 }} %</td>
+        <td>{% if l.moyenne is not None %}{{ l.moyenne|floatformat:"-2" }}/20{% else %}-{% endif %}</td><td><span class="chip">{{ l.inscription.get_statut_display }}</span></td>
+        <td><a class="btn sec sm" href="{% url 'formateur:suivi_detail' l.inscription.pk %}">Voir le détail</a></td></tr>
+      {% empty %}<tr><td colspan="6">Aucun apprenant inscrit.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

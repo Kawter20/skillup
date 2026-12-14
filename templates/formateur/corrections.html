@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Corrections · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Devoirs à corriger</h1>
+  <nav class="row" aria-label="Filtrer">
+    <a class="pill" style="text-decoration:none;color:inherit;{% if filtre == 'a_corriger' %}background:#FDE047{% endif %}" href="?statut=a_corriger">À corriger</a>
+    <a class="pill" style="text-decoration:none;color:inherit;{% if filtre == 'corrigees' %}background:#FDE047{% endif %}" href="?statut=corrigees">Corrigés</a>
+    <a class="pill" style="text-decoration:none;color:inherit;{% if filtre == 'toutes' %}background:#FDE047{% endif %}" href="?statut=toutes">Tous</a>
+  </nav>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Apprenant</th><th>Devoir</th><th>Rendu le</th><th>Statut</th><th>Action</th></tr>
+      {% for r in remises %}
+      <tr><td>{{ r.apprenant.nom_complet }}</td><td>{{ r.devoir.titre }}</td><td>{{ r.date_remise|date:"d/m/Y H:i" }}</td>
+        <td>{% if r.note is None %}<span class="chip wa">À corriger</span>{% else %}<span class="chip ok">{{ r.note|floatformat:"-2" }}/20</span>{% endif %}</td>
+        <td><a class="btn {% if r.note is None %}acc{% else %}sec{% endif %} sm" href="{% url 'formateur:correction' r.pk %}">{% if r.note is None %}Corriger{% else %}Revoir{% endif %}</a></td></tr>
+      {% empty %}<tr><td colspan="5">Aucune remise dans cette liste.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

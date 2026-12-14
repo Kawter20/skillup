@@ -1,0 +1,2 @@
+{# Image de couverture d'une formation. Variables : formation, hauteur (px, facultatif) #}
+{% if formation.image %}<img class="couv" src="{% url 'catalogue:couverture' formation.pk %}" alt="" loading="lazy" style="height:{{ hauteur|default:120 }}px">{% else %}<div class="ph" style="height:{{ hauteur|default:120 }}px" aria-hidden="true"></div>{% endif %}

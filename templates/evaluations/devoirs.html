@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Mes devoirs · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Mes devoirs</h1>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Devoir</th><th>Formation</th><th>Date limite</th><th>Statut</th><th>Action</th></tr>
+      {% for l in lignes %}
+      <tr>
+        <td>{{ l.devoir.titre }}</td><td>{{ l.devoir.module.formation.titre }}</td><td>{{ l.devoir.date_limite|date:"d/m/Y H:i"|default:"-" }}</td>
+        <td>{% if not l.remise %}<span class="chip wa">À rendre</span>{% elif l.remise.note is None %}<span class="chip">Rendu</span>{% else %}<span class="chip ok">Noté : {{ l.remise.note|floatformat:"-2" }}/20</span>{% endif %}</td>
+        <td><a class="btn sec sm" href="{% url 'evaluations:devoir_detail' l.devoir.pk %}">Voir le devoir</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="5">Aucun devoir pour le moment.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

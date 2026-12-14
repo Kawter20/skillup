@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Mot de passe oublié · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre" style="background:#A78BFA"><div class="card">
+  <h1 class="h2">Mot de passe oublié</h1>
+  <p class="mut">Saisissez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+  <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" novalidate>{% csrf_token %}
+    {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+    <button class="btn acc" type="submit">Envoyer le lien</button>
+    <a href="{% url 'comptes:connexion' %}">Retour à la connexion</a>
+  </form>
+</div></div>
+{% endblock %}

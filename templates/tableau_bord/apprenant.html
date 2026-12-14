@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Bonjour {{ user.prenom }}</h1>
+  <h2 class="h3">Mes formations</h2>
+  <div class="grid3">
+    {% for i in inscriptions %}
+    <div class="card">
+      {% include "partials/couverture.html" with formation=i.formation hauteur=110 %}
+      <span class="chip {% if i.statut == 'TERMINEE' %}ok{% elif i.statut == 'ABANDONNEE' %}gr{% endif %}">{{ i.get_statut_display }}</span>
+      <h3 class="h3">{{ i.formation.titre }}</h3>
+      <div class="bar" role="progressbar" aria-valuenow="{{ i.progression|floatformat:0 }}" aria-valuemin="0" aria-valuemax="100"><b style="width:{{ i.progression|stringformat:'d' }}%"></b></div>
+      <p class="mut">{{ i.progression|floatformat:0 }} % terminé</p>
+      <div class="row">
+        {% if i.statut == 'EN_COURS' %}<a class="btn sm" href="{% url 'cours:continuer' i.pk %}">Continuer</a>{% endif %}
+        <a class="btn sec sm" href="{% url 'cours:suivi' i.pk %}">Voir le suivi</a>
+      </div>
+    </div>
+    {% empty %}
+    <div class="card"><h3 class="h3">Aucune formation pour l'instant</h3><p class="mut">Parcourez le catalogue pour vous inscrire.</p><a class="btn acc" href="{% url 'accueil' %}">Voir le catalogue</a></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

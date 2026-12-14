@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}Utilisateurs · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Utilisateurs</h1><a class="btn acc" href="{% url 'gestion:utilisateur_creer' %}">+ Ajouter</a></div>
+  <form method="get" class="row form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un nom ou un email" aria-label="Rechercher" style="max-width:300px">
+    <select name="role" aria-label="Rôle" style="max-width:220px"><option value="">Tous les rôles</option>{% for v, l in roles %}<option value="{{ v }}" {% if role_choisi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="statut" aria-label="Statut" style="max-width:220px"><option value="">Tous les statuts</option>{% for v, l in statuts %}<option value="{{ v }}" {% if statut_choisi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <button class="btn sec sm" type="submit">Filtrer</button>
+  </form>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr>
+      {% for u in page %}
+      <tr><td>{{ u.nom_complet }}</td><td>{{ u.email }}</td><td><span class="chip {% if u.role == 'FORMATEUR' %}ok{% elif u.role == 'ADMINISTRATEUR' %}gr{% endif %}">{{ u.get_role_display }}</span></td>
+        <td>{% if u.statut == 'ACTIF' %}<span class="chip ok">Actif</span>{% else %}<span class="chip er">Suspendu</span>{% endif %}{% if not u.email_verifie %} <span class="chip wa">Email non confirmé</span>{% endif %}</td>
+        <td><div class="row"><a class="btn sec sm" href="{% url 'gestion:utilisateur_detail' u.pk %}">Modifier</a>
+          {% if u.pk != user.pk %}{% if u.statut == 'ACTIF' %}<a class="btn dng sm" href="{% url 'gestion:utilisateur_suspendre' u.pk %}">Suspendre</a>{% else %}<form method="post" action="{% url 'gestion:utilisateur_reactiver' u.pk %}">{% csrf_token %}<button class="btn acc sm" type="submit">Réactiver</button></form>{% endif %}{% endif %}</div></td></tr>
+      {% empty %}<tr><td colspan="5">Aucun utilisateur ne correspond.</td></tr>{% endfor %}
+    </table>
+  </div>
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="row" style="justify-content:center" aria-label="Pagination">
+    {% if page.has_previous %}<a class="btn sec sm" href="?{% if parametres %}{{ parametres }}&{% endif %}page={{ page.previous_page_number }}">Précédent</a>{% endif %}
+    <span class="pill">Page {{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn sec sm" href="?{% if parametres %}{{ parametres }}&{% endif %}page={{ page.next_page_number }}">Suivant</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

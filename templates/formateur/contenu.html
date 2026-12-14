@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titre %}Contenu : {{ formation.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <h1 class="h2">Contenu : {{ formation.titre }} <span class="chip {% if formation.statut == 'PUBLIEE' %}ok{% elif formation.statut == 'EN_ATTENTE' %}wa{% else %}gr{% endif %}">{{ formation.get_statut_display }}</span></h1>
+    <div class="row">
+      <a class="btn sec" href="{% url 'tableau_bord:formateur' %}">Retour</a>
+      {% if modifiable %}<a class="btn sec" href="{% url 'formateur:formation_modifier' formation.pk %}">Modifier la formation</a>{% endif %}
+      {% if modifiable %}<a class="btn acc" href="{% url 'formateur:module_creer' formation.pk %}">+ Ajouter un module</a>{% endif %}
+    </div>
+  </div>
+  {% if formation.motif_refus and formation.statut == 'BROUILLON' %}<div class="card msg warning" role="alert"><b>Formation refusée.</b> Motif : {{ formation.motif_refus }}</div>{% endif %}
+  {% if formation.statut == 'BROUILLON' %}
+  <form method="post" action="{% url 'formateur:formation_soumettre' formation.pk %}">{% csrf_token %}<button class="btn" type="submit">Soumettre pour validation</button></form>
+  {% elif formation.statut == 'EN_ATTENTE' %}<div class="card msg info">En attente de validation par un administrateur : le contenu est verrouillé.</div>{% endif %}
+  {% for m in modules %}
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 class="h3">Module {{ m.ordre }} : {{ m.titre }}</h2>
+      {% if modifiable %}<div class="row"><a class="btn sec sm" href="{% url 'formateur:module_modifier' m.pk %}">Modifier</a><a class="btn dng sm" href="{% url 'formateur:module_supprimer' m.pk %}">Supprimer</a></div>{% endif %}
+    </div>
+    <table class="tbl">
+      <tr><th>Élément</th><th>Type</th><th>Actions</th></tr>
+      {% for l in m.lecons.all %}<tr><td>Leçon {{ l.ordre }} : {{ l.titre }}</td><td><span class="chip">{{ l.get_type_contenu_display }}</span></td>
+        <td>{% if modifiable %}<a class="btn sec sm" href="{% url 'formateur:lecon_modifier' l.pk %}">Modifier</a> <a class="btn dng sm" href="{% url 'formateur:lecon_supprimer' l.pk %}">Supprimer</a>{% endif %}</td></tr>{% endfor %}
+      {% for q in m.quiz.all %}<tr><td>Quiz : {{ q.titre }}</td><td><span class="chip wa">Quiz</span> <span class="chip {% if q.statut == 'PUBLIE' %}ok{% else %}gr{% endif %}">{{ q.get_statut_display }}</span></td><td><a class="btn sec sm" href="{% url 'formateur:quiz_questions' q.pk %}">Questions</a></td></tr>{% endfor %}
+      {% for d in m.devoirs.all %}<tr><td>Devoir : {{ d.titre }}{% if d.fichier_sujet %} <span class="chip">PDF joint</span>{% endif %}</td><td><span class="chip wa">Devoir</span> <span class="chip {% if d.statut == 'PUBLIE' %}ok{% else %}gr{% endif %}">{{ d.get_statut_display }}</span></td><td><a class="btn sec sm" href="{% url 'formateur:devoir_modifier' d.pk %}">Modifier</a></td></tr>{% endfor %}
+    </table>
+    {% if modifiable %}
+    <div class="row">
+      <a class="btn acc sm" href="{% url 'formateur:lecon_creer' formation.pk %}?module={{ m.pk }}">+ Ajouter une leçon</a>
+      <a class="btn sec sm" href="{% url 'formateur:quiz_creer' %}?module={{ m.pk }}">+ Ajouter un quiz</a>
+      <a class="btn sec sm" href="{% url 'formateur:devoir_creer' %}?module={{ m.pk }}">+ Ajouter un devoir</a>
+    </div>
+    {% endif %}
+  </div>
+  {% empty %}<div class="card"><p class="mut">Aucun module pour l'instant. Commencez par « + Ajouter un module ».</p></div>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titre %}Connexion · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre" style="background:#A78BFA">
+  <div class="card">
+    <h1 class="h2">Connexion</h1>
+    <p class="mut">Accédez à votre espace de formation.</p>
+    <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="card msg error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+      {% include "partials/champ.html" with champ=form.username %}
+      {% include "partials/champ.html" with champ=form.password %}
+      <a href="{% url 'comptes:mdp_demande' %}" style="font-size:14px">Mot de passe oublié ?</a>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" type="submit">Se connecter</button>
+      <p class="mut" style="text-align:center">Pas de compte ? <a href="{% url 'comptes:inscription' %}">Créer un compte</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

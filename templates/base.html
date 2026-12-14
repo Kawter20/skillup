@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}SkillUp{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/skillup.css' %}">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  {% include "partials/nav.html" %}
+  {% if messages %}
+  <div class="wrap" style="padding-bottom:0">
+    {% for message in messages %}<div class="card msg {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+  </div>
+  {% endif %}
+  <main id="contenu">{% block contenu %}{% endblock %}</main>
+  {% include "partials/pied.html" %}
+</body>
+</html>

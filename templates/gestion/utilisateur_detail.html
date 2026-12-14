@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}{{ cible.nom_complet }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">{{ cible.nom_complet }}</h1><a class="btn sec" href="{% url 'gestion:utilisateurs' %}">Retour</a></div>
+  <div class="two">
+    <div class="big">
+      <div class="card"><h2 class="h3">Modifier</h2>
+        <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" novalidate>{% csrf_token %}
+          {% if form.non_field_errors %}<div class="card msg error">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+          {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+          <div><button class="btn acc" type="submit">Enregistrer</button></div>
+        </form></div>
+      {% if inscriptions %}<div class="card"><h2 class="h3">Formations suivies</h2>{% for i in inscriptions %}<div class="row" style="justify-content:space-between"><span>{{ i.formation.titre }}</span><span><span class="chip">{{ i.get_statut_display }}</span> {{ i.progression|floatformat:0 }} %</span></div>{% endfor %}</div>{% endif %}
+      {% if formations %}<div class="card"><h2 class="h3">Formations animées</h2>{% for f in formations %}<div class="row" style="justify-content:space-between"><span>{{ f.titre }}</span><span class="chip">{{ f.get_statut_display }}</span></div>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="sm">
+      <div class="card"><h3 class="h3">Compte</h3>
+        <p class="mut">Inscrit le {{ cible.date_creation|date:"d/m/Y" }}</p>
+        <p class="mut">Dernière connexion : {{ cible.last_login|date:"d/m/Y H:i"|default:"jamais" }}</p>
+        <p class="mut">Email {% if cible.email_verifie %}confirmé{% else %}non confirmé{% endif %}</p>
+        {% if not est_moi %}
+          {% if cible.statut == 'ACTIF' %}<a class="btn dng" href="{% url 'gestion:utilisateur_suspendre' cible.pk %}">Suspendre</a>
+          {% else %}<form method="post" action="{% url 'gestion:utilisateur_reactiver' cible.pk %}">{% csrf_token %}<button class="btn acc" type="submit" style="width:100%">Réactiver</button></form>{% endif %}
+        {% endif %}
+        <form method="post" action="{% url 'gestion:utilisateur_reinitialiser' cible.pk %}">{% csrf_token %}<button class="btn sec" type="submit" style="width:100%">Envoyer un lien de réinitialisation</button></form>
+        <a class="btn sec" href="{% url 'messagerie:nouveau' %}?destinataire={{ cible.pk }}">Envoyer un message</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

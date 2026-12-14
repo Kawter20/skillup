@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Administration · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Administration</h1>
+  <div class="grid3">
+    <div class="card"><p class="mut">Utilisateurs</p><b style="font-size:32px">{{ nb_utilisateurs }}</b><a href="{% url 'gestion:utilisateurs' %}">Gérer les utilisateurs</a></div>
+    <div class="card"><p class="mut">Formations</p><b style="font-size:32px">{{ nb_formations }}</b><a href="{% url 'gestion:formations' %}">Validation des formations</a></div>
+    <div class="card"><p class="mut">Inscriptions</p><b style="font-size:32px">{{ nb_inscriptions }}</b><a href="{% url 'gestion:statistiques' %}">Statistiques</a></div>
+    <div class="card"><p class="mut">Certificats</p><b style="font-size:32px">{{ nb_certificats }}</b></div>
+  </div>
+  <div class="card">
+    <h2 class="h3">Formations à valider</h2>
+    {% for f in a_valider %}<div class="row" style="justify-content:space-between"><span>{{ f.titre }} <span class="chip wa">En attente</span> · {{ f.formateur.nom_complet }}</span><a class="btn acc sm" href="{% url 'gestion:formation_apercu' f.pk %}">Voir le contenu</a></div>
+    {% empty %}<p class="mut">Aucune formation en attente.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Abandonner la formation · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre"><div class="card">
+  <span class="chip er">Confirmation</span>
+  <h1 class="h2">Abandonner « {{ inscription.formation.titre }} » ?</h1>
+  <p class="mut">Votre progression ({{ inscription.progression|floatformat:0 }} %) est conservée. Vous pourrez vous réinscrire plus tard et reprendre là où vous vous étiez arrêté.</p>
+  <form method="post" class="row">{% csrf_token %}
+    <a class="btn sec" href="{% url 'cours:suivi' inscription.pk %}">Annuler</a>
+    <button class="btn dng" type="submit">Abandonner</button>
+  </form>
+</div></div>
+{% endblock %}

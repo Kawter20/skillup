@@ -1,0 +1,6 @@
+<div>
+  <label class="lab" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+  {{ champ }}
+  {% if champ.help_text %}<p class="helptext">{{ champ.help_text|safe }}</p>{% endif %}
+  {% for erreur in champ.errors %}<p class="err">{{ erreur }}</p>{% endfor %}
+</div>

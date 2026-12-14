@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titre %}Compte créé · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre"><div class="card">
+  <span class="chip ok">Compte créé</span>
+  <h1 class="h2">Vérifiez votre boîte mail</h1>
+  <p class="mut">Un email de confirmation a été envoyé à {{ email }}. Cliquez sur le lien pour activer votre compte.</p>
+  <a class="btn acc" href="{% url 'comptes:connexion' %}">Aller à la connexion</a>
+  <p class="mut">En développement, l'email s'affiche dans le terminal où tourne le serveur.</p>
+</div></div>
+{% endblock %}

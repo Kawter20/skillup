@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Notifications · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Notifications</h1>
+    <form method="post" action="{% url 'messagerie:tout_lire' %}">{% csrf_token %}<button class="btn sec" type="submit">Tout marquer comme lu</button></form></div>
+  <div class="card">
+    {% for n in notifications %}
+    <a href="{% url 'messagerie:ouvrir_notification' n.pk %}" class="row" style="justify-content:space-between;padding:12px 0;border-bottom:1px solid #D1D5DB;text-decoration:none;color:inherit">
+      <span class="row"><span class="chip {% if not n.lue %}wa{% else %}gr{% endif %}">{{ n.get_type_display }}</span><span>{{ n.contenu }}</span></span>
+      <span class="mut">{{ n.date|date:"d/m/Y H:i" }}</span>
+    </a>
+    {% empty %}<p class="mut">Aucune notification.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

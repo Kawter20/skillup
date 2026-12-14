@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Nouveau mot de passe · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre" style="background:#A78BFA"><div class="card">
+  {% if validlink %}
+  <h1 class="h2">Nouveau mot de passe</h1>
+  <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" novalidate>{% csrf_token %}
+    {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+    <button class="btn acc" type="submit">Enregistrer</button>
+  </form>
+  {% else %}
+  <span class="chip er">Lien invalide</span><h1 class="h2">Ce lien n'est plus valide</h1>
+  <p class="mut">Il a expiré ou a déjà été utilisé.</p><a class="btn" href="{% url 'comptes:mdp_demande' %}">Refaire une demande</a>
+  {% endif %}
+</div></div>
+{% endblock %}

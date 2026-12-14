@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titre %}Questions : {{ quiz.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <h1 class="h2">{{ quiz.titre }} <span class="chip {% if quiz.statut == 'PUBLIE' %}ok{% else %}gr{% endif %}">{{ quiz.get_statut_display }}</span></h1>
+    <div class="row"><a class="btn sec" href="{% url 'formateur:evaluations' %}">Retour aux évaluations</a><a class="btn sec" href="{% url 'formateur:quiz_modifier' quiz.pk %}">Paramètres</a>
+      <form method="post" action="{% url 'formateur:quiz_publier' quiz.pk %}">{% csrf_token %}<button class="btn acc" type="submit">{% if quiz.statut == 'PUBLIE' %}Dépublier{% else %}Publier{% endif %}</button></form></div>
+  </div>
+  <p class="mut">{% if quiz.type_quiz == 'EXAMEN_FINAL' %}Examen final{% else %}Quiz du module « {{ quiz.module.titre }} »{% endif %} · {{ quiz.formation.titre }} · note minimale {{ quiz.note_minimale|floatformat:"-2" }}/20</p>
+  <div class="two">
+    <div class="big">
+      {% for q in questions %}
+      <div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3">Question {{ forloop.counter }}</h3><a class="btn dng sm" href="{% url 'formateur:question_supprimer' q.pk %}">Supprimer</a></div>
+        <p>{{ q.enonce }}</p>
+        <ul style="margin:0;padding-left:20px">{% for r in q.reponses.all %}<li>{{ r.texte }} {% if r.est_correcte %}<span class="chip ok">Bonne réponse</span>{% endif %}</li>{% endfor %}</ul></div>
+      {% empty %}<div class="card"><p class="mut">Aucune question pour l'instant.</p></div>{% endfor %}
+    </div>
+    <div class="sm">
+      <div class="card"><h2 class="h3">Ajouter une question</h2>
+        <form method="post" class="form" style="display:flex;flex-direction:column;gap:12px" novalidate>{% csrf_token %}
+          {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+          <div><button class="btn acc" type="submit">Ajouter la question</button></div>
+        </form></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

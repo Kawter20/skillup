@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Correction · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Correction : {{ remise.apprenant.nom_complet }}</h1><a class="btn sec" href="{% url 'formateur:corrections' %}">Retour</a></div>
+  <div class="two">
+    <div class="big">
+      <div class="card"><h2 class="h3">{{ remise.devoir.titre }}</h2><p class="mut">{{ remise.devoir.module.formation.titre }} · rendu le {{ remise.date_remise|date:"d/m/Y H:i" }}</p>
+        <p>{{ remise.devoir.consigne|default:""|linebreaksbr }}</p>
+        {% if remise.devoir.fichier_sujet %}<a class="btn sec" href="{% url 'evaluations:telecharger_sujet' remise.devoir.pk %}" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a>{% endif %}
+        <a class="btn sec" href="{% url 'evaluations:telecharger_remise' remise.pk %}">Télécharger le fichier rendu</a></div>
+    </div>
+    <div class="sm"><div class="card"><h3 class="h3">Note et commentaire</h3>
+      <form method="post" class="form" style="display:flex;flex-direction:column;gap:12px" novalidate>{% csrf_token %}
+        {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+        <button class="btn acc" type="submit">Enregistrer la correction</button></form></div></div>
+  </div>
+</div>
+{% endblock %}

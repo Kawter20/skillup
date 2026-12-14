@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titre %}SkillUp : formations professionnelles{% endblock %}
+{% block contenu %}
+<section class="hero">
+  <span class="chip wa">Formation professionnelle</span>
+  <h1 class="h1">Apprenez un métier, validez-le par un certificat</h1>
+  <p>Parcours métiers, quiz, devoirs et certificats, accessibles en ligne.</p>
+  <form method="get" class="row form" role="search">
+    <input style="max-width:420px" type="search" name="q" value="{{ q }}" placeholder="Quel métier ?" aria-label="Rechercher une formation">
+    <button class="btn acc" type="submit">Rechercher</button>
+  </form>
+</section>
+<div class="wrap">
+  <form method="get" class="row form" aria-label="Filtres">
+    <input type="hidden" name="q" value="{{ q }}">
+    <select name="categorie" style="max-width:240px" aria-label="Catégorie">
+      <option value="">Toutes les catégories</option>
+      {% for c in categories %}<option value="{{ c.id }}" {% if categorie_choisie == c.id|stringformat:"s" %}selected{% endif %}>{{ c.nom }}</option>{% endfor %}
+    </select>
+    <select name="niveau" style="max-width:240px" aria-label="Niveau">
+      <option value="">Tous les niveaux</option>
+      {% for valeur, libelle in niveaux %}<option value="{{ valeur }}" {% if niveau_choisi == valeur %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+    </select>
+    <button class="btn sec sm" type="submit">Filtrer</button>
+  </form>
+  <h2 class="h2">Formations disponibles ({{ formations|length }})</h2>
+  <div class="grid3">
+    {% for f in formations %}
+    <div class="card">
+      {% include "partials/couverture.html" with formation=f hauteur=130 %}
+      <span class="chip">{{ f.get_niveau_display }}</span>
+      <h3 class="h3">{{ f.titre }}</h3>
+      <p class="mut">{{ f.categorie }} · {{ f.duree }} h · {{ f.formateur.nom_complet }}</p>
+      <a class="btn sec sm" href="{% url 'catalogue:detail' f.pk %}">Voir la formation</a>
+    </div>
+    {% empty %}
+    <div class="card"><h3 class="h3">Aucun résultat</h3><p class="mut">Essayez un autre mot-clé ou retirez les filtres.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

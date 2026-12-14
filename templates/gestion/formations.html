@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Validation des formations · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Formations en attente de validation</h1>
+  {% for f in en_attente %}
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 class="h3">{{ f.titre }} <span class="chip wa">En attente</span></h2>
+      <a class="btn acc" href="{% url 'gestion:formation_apercu' f.pk %}">Voir le contenu</a></div>
+    <p class="mut">Formateur : {{ f.formateur.nom_complet }} · {{ f.categorie }} · {{ f.duree }} h</p>
+  </div>
+  {% empty %}<div class="card"><p class="mut">Aucune formation en attente.</p></div>{% endfor %}
+  <div class="card"><h2 class="h3">Formations publiées</h2>
+    <table class="tbl"><tr><th>Titre</th><th>Formateur</th><th>Statut</th><th>Action</th></tr>
+      {% for f in publiees %}<tr><td>{{ f.titre }}</td><td>{{ f.formateur.nom_complet }}</td><td><span class="chip ok">Publiée</span></td>
+        <td><div class="row"><a class="btn sec sm" href="{% url 'gestion:formation_apercu' f.pk %}">Aperçu</a>
+          <form method="post" action="{% url 'gestion:formation_archiver' f.pk %}">{% csrf_token %}<button class="btn sec sm" type="submit">Archiver</button></form></div></td></tr>
+      {% empty %}<tr><td colspan="4">Aucune formation publiée.</td></tr>{% endfor %}
+    </table></div>
+  {% if archivees %}<div class="card"><h2 class="h3">Formations archivées</h2>{% for f in archivees %}<div class="row" style="justify-content:space-between"><span>{{ f.titre }}</span><span class="chip gr">Archivée</span></div>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

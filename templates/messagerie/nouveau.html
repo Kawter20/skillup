@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Nouveau message · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Nouveau message</h1>
+  {% url 'messagerie:boite' as retour %}
+  {% include "partials/formulaire.html" with bouton="Envoyer" annuler=retour %}
+</div>
+{% endblock %}

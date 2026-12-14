@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titre %}Mes résultats · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Mes résultats</h1>
+  <div class="grid3">
+    <div class="card"><p class="mut">Moyenne générale</p><b style="font-size:32px">{% if moyenne is not None %}{{ moyenne|floatformat:"-2" }} / 20{% else %}-{% endif %}</b></div>
+    <div class="card"><p class="mut">Quiz réussis</p><b style="font-size:32px">{{ nb_reussis }}</b></div>
+    <div class="card"><p class="mut">Devoirs notés</p><b style="font-size:32px">{{ nb_notes }}</b></div>
+  </div>
+  <div class="card">
+    <h2 class="h3">Quiz et examens</h2>
+    <table class="tbl">
+      <tr><th>Évaluation</th><th>Formation</th><th>Note</th><th>Résultat</th><th>Date</th></tr>
+      {% for r in resultats_quiz %}
+      <tr><td>{{ r.quiz.titre }}</td><td>{{ r.quiz.formation.titre }}</td><td>{{ r.note|floatformat:"-2" }}/20</td>
+        <td>{% if r.reussi %}<span class="chip ok">Réussi</span>{% else %}<span class="chip er">Échoué</span>{% endif %}</td>
+        <td>{{ r.date|date:"d/m/Y" }} · <a href="{% url 'evaluations:resultat_quiz' r.pk %}">Voir la correction</a></td></tr>
+      {% empty %}<tr><td colspan="5">Aucun résultat pour le moment.</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2 class="h3">Devoirs</h2>
+    <table class="tbl">
+      <tr><th>Devoir</th><th>Formation</th><th>Note</th><th>Détail</th></tr>
+      {% for r in remises %}
+      <tr><td>{{ r.devoir.titre }}</td><td>{{ r.devoir.module.formation.titre }}</td>
+        <td>{% if r.note is None %}<span class="chip">En attente</span>{% else %}{{ r.note|floatformat:"-2" }}/20{% endif %}</td>
+        <td><a href="{% url 'evaluations:devoir_detail' r.devoir.pk %}">Voir le devoir</a></td></tr>
+      {% empty %}<tr><td colspan="4">Aucun devoir rendu.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

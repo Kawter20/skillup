@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Statistiques · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Statistiques</h1>
+  <div class="grid3">
+    <div class="card"><p class="mut">Utilisateurs</p><b style="font-size:32px">{{ nb_utilisateurs }}</b><p class="mut">{% for libelle, n in par_role %}{{ libelle }} : {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</p></div>
+    <div class="card"><p class="mut">Inscriptions</p><b style="font-size:32px">{{ nb_inscriptions }}</b></div>
+    <div class="card"><p class="mut">Certificats délivrés</p><b style="font-size:32px">{{ nb_certificats }}</b></div>
+    <div class="card"><p class="mut">Taux de réussite aux quiz</p><b style="font-size:32px">{% if taux_reussite is not None %}{{ taux_reussite }} %{% else %}-{% endif %}</b></div>
+  </div>
+  <div class="card"><h2 class="h3">Inscriptions par formation publiée</h2>
+    {% for f in par_formation %}
+    <div class="row" style="flex-wrap:nowrap"><span style="min-width:200px">{{ f.titre }}</span><div class="bar" style="flex:1" role="progressbar" aria-valuenow="{{ f.nb }}"><b style="width:{{ f.largeur }}%"></b></div><b>{{ f.nb }}</b></div>
+    {% empty %}<p class="mut">Aucune formation publiée.</p>{% endfor %}
+  </div>
+  <div class="card"><h2 class="h3">Formations par statut</h2><div class="row">{% for libelle, n in par_statut %}<span class="chip">{{ libelle }} : {{ n }}</span>{% endfor %}</div></div>
+</div>
+{% endblock %}

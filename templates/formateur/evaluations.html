@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Mes évaluations · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <h1 class="h2">Mes évaluations</h1>
+  <form method="get" class="row form" action="{% url 'formateur:quiz_creer' %}" aria-label="Créer une évaluation">
+    <select name="formation" aria-label="Formation concernée" style="max-width:280px">{% for f in formations %}<option value="{{ f.pk }}">{{ f.titre }}</option>{% endfor %}</select>
+    <button class="btn acc sm" type="submit">+ Nouveau quiz / examen</button>
+    <button class="btn sec sm" type="submit" formaction="{% url 'formateur:devoir_creer' %}">+ Nouveau devoir</button>
+  </form>
+  <nav class="row" aria-label="Filtrer">
+    <a class="pill" style="text-decoration:none;color:inherit;{% if not type_filtre %}background:#FDE047{% endif %}" href="{% url 'formateur:evaluations' %}">Tous</a>
+    <a class="pill" style="text-decoration:none;color:inherit;{% if type_filtre == 'quiz' %}background:#FDE047{% endif %}" href="?type=quiz">Quiz</a>
+    <a class="pill" style="text-decoration:none;color:inherit;{% if type_filtre == 'devoir' %}background:#FDE047{% endif %}" href="?type=devoir">Devoirs</a>
+    <a class="pill" style="text-decoration:none;color:inherit;{% if type_filtre == 'examen' %}background:#FDE047{% endif %}" href="?type=examen">Examens</a>
+  </nav>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Titre</th><th>Type</th><th>Formation</th><th>Statut</th><th>Remises</th><th>Actions</th></tr>
+      {% for q in quiz %}
+      <tr><td>{{ q.titre }}</td><td><span class="chip {% if q.type_quiz == 'EXAMEN_FINAL' %}gr{% endif %}">{% if q.type_quiz == 'EXAMEN_FINAL' %}Examen{% else %}Quiz{% endif %}</span></td><td>{{ q.formation.titre }}</td>
+        <td><span class="chip {% if q.statut == 'PUBLIE' %}ok{% else %}gr{% endif %}">{{ q.get_statut_display }}</span> <span class="mut">{{ q.nb_questions }} question{{ q.nb_questions|pluralize }}</span></td><td>-</td>
+        <td><div class="row"><a class="btn sec sm" href="{% url 'formateur:quiz_questions' q.pk %}">Questions</a><a class="btn sec sm" href="{% url 'formateur:quiz_modifier' q.pk %}">Modifier</a>
+          <form method="post" action="{% url 'formateur:quiz_publier' q.pk %}">{% csrf_token %}<button class="btn acc sm" type="submit">{% if q.statut == 'PUBLIE' %}Dépublier{% else %}Publier{% endif %}</button></form>
+          <a class="btn dng sm" href="{% url 'formateur:quiz_supprimer' q.pk %}">Supprimer</a></div></td></tr>
+      {% endfor %}
+      {% for d in devoirs %}
+      <tr><td>{{ d.titre }}{% if d.fichier_sujet %} <span class="chip">Sujet PDF joint</span>{% endif %}</td><td><span class="chip wa">Devoir</span></td><td>{{ d.module.formation.titre }}</td>
+        <td><span class="chip {% if d.statut == 'PUBLIE' %}ok{% else %}gr{% endif %}">{{ d.get_statut_display }}</span></td>
+        <td>{{ d.nb_remises }}{% if d.a_corriger %} · {{ d.a_corriger }} à corriger <a href="{% url 'formateur:corrections' %}">Voir les remises</a>{% endif %}</td>
+        <td><div class="row"><a class="btn sec sm" href="{% url 'formateur:devoir_modifier' d.pk %}">Modifier</a>
+          <form method="post" action="{% url 'formateur:devoir_publier' d.pk %}">{% csrf_token %}<button class="btn acc sm" type="submit">{% if d.statut == 'PUBLIE' %}Dépublier{% else %}Publier{% endif %}</button></form>
+          <a class="btn dng sm" href="{% url 'formateur:devoir_supprimer' d.pk %}">Supprimer</a></div></td></tr>
+      {% endfor %}
+      {% if not quiz and not devoirs %}<tr><td colspan="6">Aucune évaluation pour le moment.</td></tr>{% endif %}
+    </table>
+  </div>
+</div>
+{% endblock %}

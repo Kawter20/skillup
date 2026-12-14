@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}À propos · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <span class="chip wa" style="align-self:flex-start">À propos</span>
+  <h1 class="h1">Former aujourd'hui les professionnels de demain</h1>
+  <p class="mut" style="font-size:18px;max-width:760px">SkillUp est une plateforme de formation professionnelle en ligne : des parcours métiers, des leçons, des quiz, des devoirs corrigés par des formateurs et un certificat vérifiable à la fin de chaque formation.</p>
+  <div class="grid3">
+    <div class="card"><h3 class="h3">Notre mission</h3><p class="mut">Rendre la formation professionnelle accessible à tous, en ligne.</p></div>
+    <div class="card"><h3 class="h3">Notre vision</h3><p class="mut">Devenir la plateforme de référence pour se former à un métier.</p></div>
+    <div class="card"><h3 class="h3">Nos valeurs</h3><p class="mut">Qualité, accessibilité, accompagnement.</p></div>
+  </div>
+  <div class="card" style="background:#FDE047;align-items:center;text-align:center;padding:40px"><h2 class="h2">Rejoignez SkillUp</h2>
+    <div class="row"><a class="btn" href="{% url 'comptes:inscription' %}">Créer un compte</a><a class="btn sec" href="{% url 'pages:contact' %}">Nous contacter</a></div></div>
+</div>
+{% endblock %}

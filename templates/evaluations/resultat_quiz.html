@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Résultat · {{ resultat.quiz.titre }}{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="two">
+    <div class="big">
+      <div class="card">
+        <div class="row"><span class="chip {% if resultat.reussi %}ok{% else %}er{% endif %}">{% if examen %}Examen{% else %}Quiz{% endif %} {% if resultat.reussi %}réussi{% else %}échoué{% endif %}</span><span class="chip">{{ resultat.quiz.formation.titre }}</span></div>
+        <h1 class="h1">{{ resultat.note|floatformat:"-2" }} / 20</h1>
+        <div class="bar" role="progressbar" aria-valuenow="{{ resultat.note|floatformat:0 }}" aria-valuemin="0" aria-valuemax="20"><b style="width:{% widthratio resultat.note 20 100 %}%"></b></div>
+        <p class="mut">Note minimale : {{ resultat.quiz.note_minimale|floatformat:"-2" }} / 20 · {{ resultat.quiz.titre }}</p>
+        <div class="row">
+          {% if not examen %}<a class="btn sec" href="{% url 'evaluations:passer_quiz' resultat.quiz.pk %}">Réessayer</a>{% endif %}
+          {% if inscription %}<a class="btn acc" href="{% url 'cours:suivi' inscription.pk %}">Continuer la formation</a>{% endif %}
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="h3">Correction</h2>
+        {% if correction %}
+        <table class="tbl">
+          <tr><th>Question</th><th>Votre réponse</th><th>Bonne réponse</th><th>Résultat</th></tr>
+          {% for c in correction %}
+          <tr><td>{{ c.question.enonce }}</td><td>{{ c.choisie.texte|default:"Aucune réponse" }}</td><td>{{ c.bonne.texte }}</td>
+            <td>{% if c.juste %}<span class="chip ok">Correct</span>{% else %}<span class="chip er">Faux</span>{% endif %}</td></tr>
+          {% endfor %}
+        </table>
+        {% else %}<p class="mut">Aucune question.</p>{% endif %}
+      </div>
+    </div>
+    <div class="sm">
+      {% if examen and resultat.reussi %}
+      <div class="card">
+        <h3 class="h3">Conditions du certificat</h3>
+        {% if certificat %}
+          <span class="chip ok">Certificat disponible</span>
+          <a class="btn acc" href="{% url 'certificats:telecharger' certificat.pk %}">Télécharger le certificat</a>
+        {% elif manquantes %}
+          <span class="chip wa">Il reste à faire</span>
+          <ul style="margin:0;padding-left:20px">{% for m in manquantes %}<li>{{ m }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

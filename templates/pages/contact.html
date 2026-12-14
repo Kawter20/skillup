@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}Contact · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div><h1 class="h1" style="font-size:40px">Contactez-nous</h1><p class="mut">Une question sur une formation, votre compte ou un certificat ? Écrivez à l'administration.</p></div>
+  <div class="two">
+    <div class="big">{% include "partials/formulaire.html" with bouton="Envoyer le message" %}</div>
+    <div class="sm"><div class="card"><h3 class="h3">Coordonnées</h3><p class="mut">Email : contact@skillup.dz</p><p class="mut">Nous répondons par email.</p></div>
+      {% if not user.is_authenticated %}<div class="card"><h3 class="h3">Déjà inscrit ?</h3><p class="mut">Utilisez la messagerie pour écrire à votre formateur.</p><a class="btn sec" href="{% url 'comptes:connexion' %}">Se connecter</a></div>{% endif %}</div>
+  </div>
+</div>
+{% endblock %}

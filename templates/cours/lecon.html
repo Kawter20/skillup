@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titre %}{{ lecon.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div>
+    <p class="mut"><a href="{% url 'cours:suivi' inscription.pk %}">{{ inscription.formation.titre }}</a> › Module {{ lecon.module.ordre }} : {{ lecon.module.titre }}</p>
+    <h1 class="h2">Leçon {{ numero }}/{{ total }} : {{ lecon.titre }}</h1>
+  </div>
+  <div class="two">
+    <div class="big">
+      <div class="card">
+        <span class="chip">{{ lecon.get_type_contenu_display }}{% if lecon.duree_estimee %} · {{ lecon.duree_estimee }} min{% endif %}</span>
+        {% if lecon.type_contenu == 'VIDEO' %}
+          <div class="ph" style="height:260px;display:flex;align-items:center;justify-content:center;font-weight:700">[Lecteur vidéo]</div>
+          {% if lecon.url_contenu %}<a class="btn sec" href="{{ lecon.url_contenu }}" target="_blank" rel="noopener">Ouvrir la vidéo</a>{% endif %}
+        {% elif lecon.type_contenu == 'PDF' %}
+          <div class="ph" style="height:160px;display:flex;align-items:center;justify-content:center;font-weight:700">[Document PDF]</div>
+          {% if lecon.url_contenu %}<a class="btn sec" href="{{ lecon.url_contenu }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% endif %}
+        {% endif %}
+        {% if lecon.description %}<p>{{ lecon.description|linebreaksbr }}</p>{% endif %}
+      </div>
+      <div class="row">
+        {% if precedente %}<a class="btn sec" href="{% url 'cours:lecon' inscription.pk precedente.pk %}">Précédent</a>{% endif %}
+        {% if terminee %}
+          <span class="chip ok">Leçon terminée</span>
+        {% elif inscription.statut == 'EN_COURS' %}
+          <form method="post" action="{% url 'cours:terminer_lecon' inscription.pk lecon.pk %}">{% csrf_token %}<button class="btn acc" type="submit">Marquer comme terminée</button></form>
+        {% endif %}
+        {% if suivante %}<a class="btn" href="{% url 'cours:lecon' inscription.pk suivante.pk %}">Suivant</a>{% endif %}
+      </div>
+    </div>
+    <div class="sm">
+      <div class="card">
+        <h3 class="h3">Plan de la formation</h3>
+        <div class="bar" role="progressbar" aria-valuenow="{{ inscription.progression|floatformat:0 }}" aria-valuemin="0" aria-valuemax="100"><b style="width:{{ inscription.progression|stringformat:'d' }}%"></b></div>
+        <p class="mut">{{ inscription.progression|floatformat:0 }} % terminé</p>
+        {% for m in plan %}
+          <b>Module {{ m.module.ordre }} : {{ m.module.titre }}</b>
+          {% for e in m.lecons %}
+          <div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid #D1D5DB;{% if e.courante %}background:#FDE047;border-radius:8px;padding-left:8px;padding-right:8px{% endif %}">
+            <a href="{% url 'cours:lecon' inscription.pk e.lecon.pk %}">{{ e.lecon.titre }}</a>
+            {% if e.faite %}<span class="chip ok">Fait</span>{% endif %}
+          </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

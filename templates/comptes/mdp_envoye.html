@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}Lien envoyé · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre" style="background:#A78BFA"><div class="card">
+  <span class="chip ok">Lien envoyé</span>
+  <h1 class="h2">Vérifiez votre boîte mail</h1>
+  <p class="mut">Si un compte existe avec cet email, vous allez recevoir un lien de réinitialisation. En développement, l'email s'affiche dans le terminal du serveur.</p>
+  <a class="btn" href="{% url 'comptes:connexion' %}">Retour à la connexion</a>
+</div></div>
+{% endblock %}

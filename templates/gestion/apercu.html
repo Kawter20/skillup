@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titre %}Aperçu : {{ formation.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="row" style="justify-content:space-between"><h1 class="h2">Aperçu : {{ formation.titre }}</h1><a class="btn sec" href="{% url 'gestion:formations' %}">Retour à la validation</a></div>
+  <div class="two">
+    <div class="big">
+      <div class="card"><span class="chip {% if formation.statut == 'EN_ATTENTE' %}wa{% elif formation.statut == 'PUBLIEE' %}ok{% else %}gr{% endif %}" style="align-self:flex-start">{{ formation.get_statut_display }}</span>
+        <p>{{ formation.description|default:"Aucune description."|linebreaksbr }}</p></div>
+      <div class="card"><h2 class="h3">Contenu</h2>
+        <table class="tbl"><tr><th>Module</th><th>Leçons</th><th>Quiz</th><th>Devoirs</th></tr>
+          {% for m in formation.modules.all %}<tr><td>Module {{ m.ordre }} : {{ m.titre }}</td><td>{{ m.lecons.all|length }}</td><td>{{ m.quiz.all|length }}</td><td>{{ m.devoirs.all|length }}</td></tr>
+          {% empty %}<tr><td colspan="4">Aucun module.</td></tr>{% endfor %}
+          {% for e in examens %}<tr><td>{{ e.titre }}</td><td>-</td><td>1 (examen final)</td><td>-</td></tr>{% endfor %}
+        </table></div>
+    </div>
+    <div class="sm">
+      <div class="card"><h3 class="h3">Informations</h3><p class="mut">Formateur : {{ formation.formateur.nom_complet }}</p><p class="mut">Catégorie : {{ formation.categorie }}</p><p class="mut">Durée : {{ formation.duree }} h · {{ formation.get_niveau_display }}</p></div>
+      {% if formation.statut == 'EN_ATTENTE' %}
+      <div class="card"><h3 class="h3">Décision</h3>
+        <form method="post" action="{% url 'gestion:formation_valider' formation.pk %}">{% csrf_token %}<button class="btn acc" type="submit" style="width:100%">Valider et publier</button></form>
+        <form method="post" action="{% url 'gestion:formation_refuser' formation.pk %}" class="form" style="display:flex;flex-direction:column;gap:12px">{% csrf_token %}
+          {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+          <button class="btn dng" type="submit">Refuser</button></form></div>
+      {% elif formation.statut == 'PUBLIEE' %}
+      <div class="card"><form method="post" action="{% url 'gestion:formation_archiver' formation.pk %}">{% csrf_token %}<button class="btn sec" type="submit" style="width:100%">Archiver la formation</button></form></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

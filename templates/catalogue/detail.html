@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titre %}{{ formation.titre }} · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div class="two">
+    <div class="big">
+      {% include "partials/couverture.html" with formation=formation hauteur=240 %}
+      <span class="chip wa">{{ formation.get_niveau_display }}</span>
+      <h1 class="h1" style="font-size:40px">{{ formation.titre }}</h1>
+      <p class="mut">{{ formation.description }}</p>
+      <div class="card">
+        <h2 class="h3">Programme</h2>
+        {% for module in formation.modules.all %}
+          <div><b>Module {{ module.ordre }} : {{ module.titre }}</b>
+            <ul style="margin:6px 0 12px;padding-left:20px">{% for lecon in module.lecons.all %}<li>{{ lecon.titre }} <span class="chip">{{ lecon.get_type_contenu_display }}</span></li>{% endfor %}</ul>
+          </div>
+        {% empty %}<p class="mut">Le programme sera bientôt disponible.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="sm">
+      <div class="card">
+        <h3 class="h3">Informations</h3>
+        <p class="mut">Formateur : {{ formation.formateur.nom_complet }}</p>
+        <p class="mut">Catégorie : {{ formation.categorie }}</p>
+        <p class="mut">Durée : {{ formation.duree }} h</p>
+        <p class="mut">Certificat à la fin de la formation</p>
+        {% if not user.is_authenticated %}
+          <a class="btn acc" href="{% url 'comptes:connexion' %}?next={{ request.path }}">Se connecter pour s'inscrire</a>
+          <a class="btn sec" href="{% url 'comptes:inscription' %}">Créer un compte</a>
+        {% elif user.est_apprenant %}
+          {% if inscription %}
+            <span class="chip ok">Déjà inscrit : {{ inscription.get_statut_display }}</span>
+            <a class="btn" href="{% url 'tableau_bord:apprenant' %}">Mon tableau de bord</a>
+          {% else %}
+            <form method="post" action="{% url 'catalogue:inscrire' formation.pk %}">{% csrf_token %}<button class="btn acc" type="submit" style="width:100%">S'inscrire à la formation</button></form>
+          {% endif %}
+        {% else %}
+          <span class="chip gr">L'inscription est réservée aux apprenants</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

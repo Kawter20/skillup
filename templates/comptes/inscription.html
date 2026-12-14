@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Créer un compte · SkillUp{% endblock %}
+{% block contenu %}
+<div class="centre">
+  <div class="card">
+    <h1 class="h2">Créer un compte</h1>
+    <form method="post" class="form" style="display:flex;flex-direction:column;gap:16px" novalidate>
+      {% csrf_token %}
+      {% for champ in form %}{% include "partials/champ.html" %}{% endfor %}
+      <button class="btn acc" type="submit">Créer mon compte</button>
+      <p class="mut">Déjà inscrit ? <a href="{% url 'comptes:connexion' %}">Se connecter</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

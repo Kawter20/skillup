@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titre %}Vérifier un certificat · SkillUp{% endblock %}
+{% block contenu %}
+<div class="wrap">
+  <div style="max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <h1 class="h2">Vérifier un certificat</h1>
+    <form method="get" class="card form" style="gap:16px">
+      <label class="lab" for="code">Code de vérification</label>
+      <input id="code" name="code" value="{{ code }}" placeholder="SKU-2026-XXXXXXXX" autocomplete="off">
+      <div><button class="btn acc" type="submit">Vérifier</button></div>
+    </form>
+    {% if recherche %}
+      {% if certificat %}
+      <div class="card" role="status">
+        <span class="chip ok">Certificat valide</span>
+        <p class="mut">Titulaire : {{ certificat.inscription.apprenant.nom_complet }}</p>
+        <p class="mut">Formation : {{ certificat.inscription.formation.titre }}</p>
+        <p class="mut">Date d'émission : {{ certificat.date_emission|date:"d/m/Y" }}</p>
+        <p class="mut">Code : {{ certificat.code_verification }}</p>
+      </div>
+      {% else %}
+      <div class="card" role="status"><span class="chip er">Code introuvable</span><p class="mut">Aucun certificat ne correspond à ce code. Vérifiez la saisie.</p></div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
